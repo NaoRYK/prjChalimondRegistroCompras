@@ -38,7 +38,7 @@
             lblQuantity = new Label();
             lblDate = new Label();
             lblDollar = new Label();
-            comboBox1 = new ComboBox();
+            lstProducts = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)numQuantity).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numUnitPrice).BeginInit();
             SuspendLayout();
@@ -62,6 +62,7 @@
             btnSubmit.TabIndex = 1;
             btnSubmit.Text = "Registrar";
             btnSubmit.UseVisualStyleBackColor = true;
+            btnSubmit.Click += btnSubmit_Click;
             // 
             // dateDateSelector
             // 
@@ -69,10 +70,10 @@
             dateDateSelector.Name = "dateDateSelector";
             dateDateSelector.Size = new Size(226, 23);
             dateDateSelector.TabIndex = 2;
-            dateDateSelector.ValueChanged += this.dateDateSelector_ValueChanged;
             // 
             // numQuantity
             // 
+            numQuantity.Enabled = false;
             numQuantity.Location = new Point(43, 124);
             numQuantity.Maximum = new decimal(new int[] { 1000000000, 0, 0, 0 });
             numQuantity.Name = "numQuantity";
@@ -131,23 +132,23 @@
             lblDollar.Size = new Size(13, 15);
             lblDollar.TabIndex = 10;
             lblDollar.Text = "$";
-            lblDollar.Click += this.label2_Click;
             // 
-            // comboBox1
+            // lstProducts
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(43, 80);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(232, 23);
-            comboBox1.TabIndex = 11;
-            comboBox1.SelectedIndexChanged += this.comboBox1_SelectedIndexChanged;
+            lstProducts.FormattingEnabled = true;
+            lstProducts.Items.AddRange(new object[] { "Escoba", "Alfombra" });
+            lstProducts.Location = new Point(43, 80);
+            lstProducts.Name = "lstProducts";
+            lstProducts.Size = new Size(232, 23);
+            lstProducts.TabIndex = 11;
+            lstProducts.SelectedIndexChanged += lstProducts_SelectedIndexChanged;
             // 
             // frmVenta
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(306, 271);
-            Controls.Add(comboBox1);
+            Controls.Add(lstProducts);
             Controls.Add(lblDollar);
             Controls.Add(lblDate);
             Controls.Add(lblQuantity);
@@ -178,6 +179,6 @@
         private Label lblQuantity;
         private Label lblDate;
         private Label lblDollar;
-        private ComboBox comboBox1;
+        private ComboBox lstProducts;
     }
 }
